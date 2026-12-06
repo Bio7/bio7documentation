@@ -4708,7 +4708,7 @@ status collapsed
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-The Flow editor
+The Flow editor (dark theme) with the example Adaptive_Management.flow of the Bio7 flow examples
 \end_layout
 
 \end_inset
@@ -4781,6 +4781,88 @@ Palette
 \end_layout
 
 \begin_layout Subsubsection
+The Appearance of a Flow
+\end_layout
+
+\begin_layout Standard
+The flow is drawn in the colors of the current Bio7 theme (light or dark; a change of the theme repaints opened flows).
+ The type of a component is shown by an accent color:
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Start
+\series default
+ and 
+\series bold
+End
+\series default
+ (stop) are green rounded shapes with a symbol and their name.
+\end_layout
+
+\begin_layout Itemize
+A 
+\series bold
+file
+\series default
+ component is a card with an icon, the type of the file (e.g., R, Python, Java, BeanShell, ImageJ Macro) and the file name.
+ Scripts have a blue accent, ImageJ macros a violet accent.
+ A tooltip on a card shows the path of the file.
+ Texts which are too long for a shape are shortened with 
+\begin_inset Quotes eld
+\end_inset
+
+...
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Loops
+\series default
+ (with the number of repetitions) and 
+\series bold
+decisions
+\series default
+ (with the beginning of the condition) have an orange accent.
+ The outputs of a decision are labeled with 
+\series bold
+true
+\series default
+ (left corner) and 
+\series bold
+false
+\series default
+ (right corner).
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Info
+\series default
+ components are amber notes with an info symbol.
+\end_layout
+
+\begin_layout Standard
+The 
+\series bold
+Outline
+\series default
+ view 
+\series bold
+(4)
+\series default
+ lists the steps of the flow in the order of the flow (from the start along the connections): file components with their name and type, decisions with their condition, loops with their number of repetitions and info components with the beginning of their text.
+ Below the list an overview of the whole flow is displayed (see above).
+\end_layout
+
+\begin_layout Subsubsection
 Execute and Verify a Flow
 \end_layout
 
@@ -4796,6 +4878,64 @@ FlowAction
 .
  In addition since Bio7 1.5 a new action - left action - is available to
  verify the connections for a valid Bio7 flow graph.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+The running step:
+\series default
+ If the 
+\series bold
+Debug Mode
+\series default
+ of the context menu is enabled (default) the step which is executed is highlighted with a blue border and the label 
+\begin_inset Quotes eld
+\end_inset
+
+running
+\begin_inset Quotes erd
+\end_inset
+
+ (see figure).
+ The highlights of the executed steps remain after the flow has finished so that the path through the flow (e.g., the chosen outputs of decisions) can be followed.
+ A mouse-click in the flow removes the highlights.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/chapter5/flow_running.png
+	lyxscale 50
+	width 70text%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+A running flow: the decision was answered with Yes (true), Pause.bsh is executed
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -4970,11 +5110,60 @@ With the
 \series bold
  Zoom In, Out
 \series default
- actions it is possible to zoom in or to zoom out in the flow (by using
- the combo box or the lens items).
+ actions (the lens items) it is possible to zoom in or to zoom out in the flow.
+ The zoom button in the toolbar shows the current zoom.
+ A click on it sets the zoom to 100%, its menu (the arrow) offers the zoom levels from 1% to 2000% and the options 
+\series bold
+Page
+\series default
+ (the whole flow), 
+\series bold
+Height
+\series default
+ and 
+\series bold
+Width
+\series default
+ (the flow fits the height or the width of the editor).
  If an opened flow was changed, the toolbar items for undo and redo could
  be used to undo or redo changes in the flow.
  
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/chapter5/flow_zoom.png
+	lyxscale 50
+	width 55text%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+The zoom menu of the Flow editor in the toolbar
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Itemize
@@ -5123,7 +5312,7 @@ Debug Mode
  option (enabled by default) enables a visualization of the current flow
  by highlighting the active shape (a blue border) to mark files that are
  currently interpreted or compiled, etc.
- A mouse-click on the flow deletes marked components.
+ The highlights remain after the flow has finished (the executed path), a mouse-click on the flow removes them.
 \end_layout
 
 \begin_layout Enumerate

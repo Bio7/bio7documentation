@@ -5481,7 +5481,7 @@ The main strength of this tool is that you can assemble all methods and informat
 
 </div>
 <div class="caption">
-Figure 5.24 The Flow editor
+Figure 5.24 The Flow editor (dark theme) with the example Adaptive_Management.flow of the Bio7 flow examples
 </div>
 
 </div>
@@ -5489,9 +5489,50 @@ Figure 5.24 The Flow editor
 </div>
 If the editor is opened default actions will be added to the Bio7 toolbar<b> (1)</b> and a new menu will appear in the menubar of the application. Additionally, a specialized context menu will be available for calling different methods inside the Flow editor. In the flowchart of Bio7 files can simply be dragged from the <b>Project Explorer</b><b> (2)</b> of Bio7 and dropped into the Flow editor <b>(3)</b> of the application. According to their file extension these files are executed in the sequence of the flow which has been created. A created Flow editor file has the extension *.flow (flows of older versions with the extension *.ecoflow are opened and executed, too). Some other files will be handled by default from the Flow editor when they are dragged from outside the workspace. Flows can also be opened from the file system and executed (see below). Executable files (*.exe) will be executed, too and it is also possible to execute these files with an argument (by creating a file with the extension *.argument). Files from external that have different extensions will be executed according to their registration in the system environment. Furthermore an <b>Outline</b> view<b> (4)</b> on the left will show an overview of the flow - if the flow cannot easily be displayed in the main window because of its size a blue rectangle will be displayed in the <b>Outline</b> for a flow selection. The selection is the area of the flow which can be displayed in the main Flow editor window. A new <b>Palette</b> bar <b>(5)</b> will also be displayed for inserting flowchart elements in a newly created file. 
 </div>
-<h4 class="Subsubsection" id="toc-Subsubsection-5.1.12.1"><a class="toc" name="toc-Subsubsection-5.1.12.1">5.1.12.1</a> Execute and Verify a Flow<a class="anchor" href="#toc-Subsubsection-5.1.12.1" aria-label="Link">#</a></h4>
+<h4 class="Subsubsection" id="toc-Subsubsection-5.1.12.1"><a class="toc" name="toc-Subsubsection-5.1.12.1">5.1.12.1</a> The Appearance of a Flow<a class="anchor" href="#toc-Subsubsection-5.1.12.1" aria-label="Link">#</a></h4>
+<div class="Unindented">
+The flow is drawn in the colors of the current Bio7 theme (light or dark; a change of the theme repaints opened flows). The type of a component is shown by an accent color:
+</div>
+<ul>
+<li>
+<b>Start</b> and <b>End</b> (stop) are green rounded shapes with a symbol and their name.
+</li>
+<li>
+A <b>file</b> component is a card with an icon, the type of the file (e.g., R, Python, Java, BeanShell, ImageJ Macro) and the file name. Scripts have a blue accent, ImageJ macros a violet accent. A tooltip on a card shows the path of the file. Texts which are too long for a shape are shortened with &ldquo;...&rdquo;.
+</li>
+<li>
+<b>Loops</b> (with the number of repetitions) and <b>decisions</b> (with the beginning of the condition) have an orange accent. The outputs of a decision are labeled with <b>true</b> (left corner) and <b>false</b> (right corner).
+</li>
+<li>
+<b>Info</b> components are amber notes with an info symbol.
+</li>
+
+</ul>
+<div class="Unindented">
+The <b>Outline</b> view <b>(4)</b> lists the steps of the flow in the order of the flow (from the start along the connections): file components with their name and type, decisions with their condition, loops with their number of repetitions and info components with the beginning of their text. Below the list an overview of the whole flow is displayed (see above).
+</div>
+<h4 class="Subsubsection" id="toc-Subsubsection-5.1.12.2"><a class="toc" name="toc-Subsubsection-5.1.12.2">5.1.12.2</a> Execute and Verify a Flow<a class="anchor" href="#toc-Subsubsection-5.1.12.2" aria-label="Link">#</a></h4>
 <div class="Unindented">
 The execution of a flow will be triggered with the item <b>FlowAction</b> in the top-right of the toolbar <b>(1)</b>. In addition since Bio7 1.5 a new action - left action - is available to verify the connections for a valid Bio7 flow graph.
+</div>
+<div class="Indented">
+<b>The running step:</b> If the <b>Debug Mode</b> of the context menu is enabled (default) the step which is executed is highlighted with a blue border and the label &ldquo;running&rdquo; (see figure). The highlights of the executed steps remain after the flow has finished so that the path through the flow (e.g., the chosen outputs of decisions) can be followed. A mouse-click in the flow removes the highlights.
+</div>
+<div class="Indented">
+<div class="float">
+<a class="Label" name="Figure-5.25"> </a><div class="figure" style="max-width: 70%;">
+<div class="center">
+<img loading="lazy" decoding="async" style="width: 497px" class="figure" src="images/chapter5/flow_running.png" alt="figure images/chapter5/flow_running.png"/>
+
+</div>
+<div class="caption">
+Figure 5.25 A running flow: the decision was answered with Yes (true), Pause.bsh is executed
+</div>
+
+</div>
+
+</div>
+
 </div>
 <div class="Indented">
 <b>Errors and stopping a flow:</b> If a step of a flow fails (e.g., the file of a component is not found or a job was cancelled) the flow is stopped, the component is marked and the reason is printed in the console (“Flow stopped: ...”). Errors inside a script (e.g., an R or Python error) are printed in the console and the flow continues with the next step. The stop action stops a running flow at any time (also a running R, Python or Java step). Afterwards a new flow can always be started. If a flow is still running (a step is executed) the execute action shows a message to stop the flow first.
@@ -5502,7 +5543,7 @@ The execution of a flow will be triggered with the item <b>FlowAction</b> in the
 <div class="Indented">
 <b>Flows in Git repositories:</b> Flows (e.g., of a cloned GitHub repository) can be executed without copying the files into the workspace: import the project with<b> File → Import → Existing Projects into Workspace</b> (without copying the projects into the workspace; the files stay in the repository) or open the flow file directly with<b> File → Open File...</b> (the flow can be edited, saved and executed; the files are found relative to the flow file). Java files of a flow are compiled in their project and must be in a project of the workspace (imported).
 </div>
-<h4 class="Subsubsection" id="toc-Subsubsection-5.1.12.2"><a class="toc" name="toc-Subsubsection-5.1.12.2">5.1.12.2</a> The Palette of the Flow Editor<a class="anchor" href="#toc-Subsubsection-5.1.12.2" aria-label="Link">#</a></h4>
+<h4 class="Subsubsection" id="toc-Subsubsection-5.1.12.3"><a class="toc" name="toc-Subsubsection-5.1.12.3">5.1.12.3</a> The Palette of the Flow Editor<a class="anchor" href="#toc-Subsubsection-5.1.12.3" aria-label="Link">#</a></h4>
 <div class="Unindented">
 For the creation of a running flowchart it is necessary to create a start and a stop element in the flowchart. By activating an element in the <b>Palette</b> these elements can be placed anywhere in the flowchart with the mouse at the appropriate coordinates (pressing mouse button will drop the component). Additionally when an element has been placed in the flow it can be dragged to any coordinates in the flow panel. All other elements in the <b>Palette</b> can be placed by this procedure too. The following elements are available and their values can be adjusted in the <b>Properties</b> view. Furthermore some properties can be changed directly in the shape (mouse click on the element) The following elements are available:
 </div>
@@ -5541,8 +5582,27 @@ There are several tools available for adjusting the components and the layout of
 </div>
 <ul>
 <li>
-With the<b> Zoom In, Out</b> actions it is possible to zoom in or to zoom out in the flow (by using the combo box or the lens items). If an opened flow was changed, the toolbar items for undo and redo could be used to undo or redo changes in the flow. 
+With the<b> Zoom In, Out</b> actions (the lens items) it is possible to zoom in or to zoom out in the flow. The zoom button in the toolbar shows the current zoom. A click on it sets the zoom to 100%, its menu (the arrow) offers the zoom levels from 1% to 2000% and the options <b>Page</b> (the whole flow), <b>Height</b> and <b>Width</b> (the flow fits the height or the width of the editor). If an opened flow was changed, the toolbar items for undo and redo could be used to undo or redo changes in the flow. 
 </li>
+
+</ul>
+<div class="Unindented">
+<div class="float">
+<a class="Label" name="Figure-5.26"> </a><div class="figure" style="max-width: 55%;">
+<div class="center">
+<img loading="lazy" decoding="async" style="width: 316px" class="figure" src="images/chapter5/flow_zoom.png" alt="figure images/chapter5/flow_zoom.png"/>
+
+</div>
+<div class="caption">
+Figure 5.26 The zoom menu of the Flow editor in the toolbar
+</div>
+
+</div>
+
+</div>
+
+</div>
+<ul>
 <li>
 Furthermore components can be deleted with the<b> Delete</b> item and so removed from the flow (or by pressing the delete key). 
 </li>
@@ -5592,7 +5652,7 @@ The <b>Save</b> action will save the current flow to the before defined file (Sa
 The <b>Save Image</b> action will save an image in the formats *.gif*, *.jpeg, *.ico to a file. The current size of the flow will determine the pic size (the rulers display the size of the flow in pixel. So be cautious not to store large images with a resized flow !).
 </li>
 <li>
-The <b>Debug Mode</b> option (enabled by default) enables a visualization of the current flow by highlighting the active shape (a blue border) to mark files that are currently interpreted or compiled, etc. A mouse-click on the flow deletes marked components.
+The <b>Debug Mode</b> option (enabled by default) enables a visualization of the current flow by highlighting the active shape (a blue border) to mark files that are currently interpreted or compiled, etc. The highlights remain after the flow has finished (the executed path), a mouse-click on the flow removes them.
 </li>
 <li>
 <b>Size Layout Grid</b> opens a dialog to resize the grid (layout) if enabled.
@@ -7660,7 +7720,7 @@ Bibliography
 
 <hr class="footer"/>
 <div class="footer" id="generated-by">
-Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.5 (2013-03-10)</a> on <span class="create-date">2026-11-27T18:40:52.612806</span>
+Document generated by <a href="http://elyxer.nongnu.org/">eLyXer 1.2.5 (2013-03-10)</a> on <span class="create-date">2026-12-06T20:54:17.097487</span>
 </div>
 
 </div></main>
