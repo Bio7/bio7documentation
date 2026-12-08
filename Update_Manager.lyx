@@ -87,11 +87,27 @@ With the update manager of the Eclipse platform plugins can be installed, update
 \series bold
 Help > Install New Software...
 \series default
- installs plugins from an update site (select a site in 
+ installs plugins from an update site: select a site in 
 \series bold
 Work with
 \series default
-, then the plugins).
+, check the plugins and press 
+\series bold
+Next
+\series default
+. 
+\series bold
+Add...
+\series default
+ adds a new site, 
+\series bold
+Manage...
+\series default
+ opens the list of the sites. By default plugins which are already installed are hidden (
+\series bold
+Hide items that are already installed
+\series default
+).
 \end_layout
 
 \begin_layout Itemize
@@ -116,7 +132,7 @@ Installation History
 \series bold
 Preferences > Install/Update > Available Software Sites
 \series default
- manages the update sites.
+ manages the update sites: sites can be added, edited, removed, disabled (the checkbox), reloaded and exported or imported as a file.
 \end_layout
 
 \begin_layout Standard
@@ -130,7 +146,7 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename images/chapter8/updatemanager.jpg
+	filename images/chapter8/updatemanager.png
 	lyxscale 40
 	width 80text%
 	keepAspectRatio
@@ -144,7 +160,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-The Update Manager
+The Update Manager (Help > Install New Software...)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:update-manager"
@@ -164,7 +180,51 @@ name "fig:update-manager"
 \end_layout
 
 \begin_layout Standard
-Bio7 comes with preconfigured update sites, e.g., for the ImageJ plugin and the R editor of Bio7, the WindowBuilder, PyDev, EGit (Git, see 
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/chapter8/software_sites.png
+	lyxscale 40
+	width 80text%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+The preconfigured update sites (Preferences > Install/Update > Available Software Sites)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:software-sites"
+
+\end_inset
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Bio7 comes with preconfigured update sites: the ImageJ plugin and the R editor of Bio7, the WindowBuilder (release and nightly builds), EGit (Git, see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Install-Git"
@@ -175,7 +235,7 @@ nolink "false"
 
 \end_inset
 
-), Eclipse Wild Web Developer and the Eclipse release (2026-09) of Bio7. Bio7 itself is updated with a new download (see the chapter Getting started). For more information about the update manager please consult the Eclipse documentation 
+), Eclipse Wild Web Developer, the Eclipse release of Bio7 (2026-09) and The Eclipse Project Updates (4.41). Bio7 itself is updated with a new download (see the chapter Getting started). For more information about the update manager please consult the Eclipse documentation 
 \begin_inset Flex URL
 status open
 
