@@ -17,6 +17,7 @@ The HTML versions are published with GitHub Pages and updated with every change 
 ## 🧪 Simulation models
 
 - **[Simulation Models in Java, Python and R (PDF)](documents/Bio7_Simulation_API_Tutorial.pdf)**: a tutorial of the simulation API of Bio7 ([direct download](https://raw.githubusercontent.com/Bio7/bio7documentation/main/documents/Bio7_Simulation_API_Tutorial.pdf))
+- **[Speeding up Simulations (PDF)](documents/Bio7_Speeding_Up_Simulations.pdf)**: best practice for faster models: measuring, using all CPU cores, the GPU and distributed computing (parameter sweeps, MPI), with measured examples ([direct download](https://raw.githubusercontent.com/Bio7/bio7documentation/main/documents/Bio7_Speeding_Up_Simulations.pdf))
 
 Write a model in a few lines of Java, Python or R, run it live in Bio7 (ImageJ, the 3D view, the WorldWind globe) and export it as an interactive HTML page which runs the same model in the web browser with the same results. The tutorial explains:
 
